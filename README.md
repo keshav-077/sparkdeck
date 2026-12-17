@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/media/dgx-manager.gif" alt="DGX Manager · Kesav. Animated control-plane signal flowing through a GPU cluster." width="960">
+  <img src="docs/media/sparkdeck.gif" alt="SparkDeck · Kesav. Animated control-plane signal flowing through a GPU cluster." width="960">
 </p>
 
-# DGX Manager · Kesav
+# SparkDeck
 
 A self-hosted control plane for NVIDIA GPU clusters. Onboard nodes, watch GPU and network metrics, deploy models behind one OpenAI-compatible endpoint, and manage fine-tuning and evaluation from a single dashboard.
 
@@ -14,8 +14,6 @@ A self-hosted control plane for NVIDIA GPU clusters. Onboard nodes, watch GPU an
 </p>
 
 [Quick start](#quick-start) · [System design](#system-design) · [Feature tour](#feature-tour) · [API reference](#api-reference) · [Self-hosting](docs/SELF-HOSTING.md)
-
-![DGX Manager dashboard showing cluster health and GPU metrics](docs/screenshots/overview.png)
 
 ## Quick start
 
@@ -147,9 +145,16 @@ A multi-node recipe can start Ray or a multi-process runtime across the selected
 | **Benchmark and evaluate** | Compare throughput and latency, tool calling, and lm-eval accuracy. Run benchmarks on a dedicated evaluation node. |
 | **Onboard and update agents** | Provision over SSH or enroll with a single-use token. Distribute arm64 and amd64 bundles and push agent updates over HTTP. |
 
+<details>
+<summary>Upstream screenshots from an enrolled GPU cluster</summary>
+
+![Cluster overview showing live GPU and network metrics](docs/screenshots/overview.png)
+
 | Model deployments | Fine-tuning | Benchmarks |
 | --- | --- | --- |
 | ![Deployment table](docs/screenshots/deployments.png) | ![Training and evaluation loss curves](docs/screenshots/finetune-loss-curve.png) | ![Benchmark throughput and latency](docs/screenshots/benchmark-detail.png) |
+
+</details>
 
 ## API reference
 
@@ -181,5 +186,5 @@ Open work includes explicit weight staging, a model registry browser, authentica
 
 ## License
 
-This edition is maintained by **Kesav**. DGX Manager is distributed under the [MIT license](LICENSE), which records the upstream copyright.
+This edition is maintained by **Kesav**. SparkDeck is distributed under the [MIT license](LICENSE), which records the upstream copyright.
 

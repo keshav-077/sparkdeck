@@ -64,7 +64,7 @@ export function TopNav() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <a href="/" className="flex shrink-0 items-baseline gap-2">
-            <span className="text-xl font-bold text-green-400">DGX Manager</span>
+            <span className="text-xl font-bold text-green-400">SparkDeck</span>
             <span className="text-xs font-medium text-gray-400 md:hidden xl:inline">Kesav</span>
           </a>
 

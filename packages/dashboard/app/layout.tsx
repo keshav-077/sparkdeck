@@ -5,7 +5,7 @@ import { Toaster } from "sonner";
 import { DeploymentPullToast } from "@/components/deployment-pull-toast";
 
 export const metadata: Metadata = {
-  title: "DGX Manager · Kesav",
+  title: "SparkDeck",
   description: "Manage and monitor DGX Spark cluster",
 };
 

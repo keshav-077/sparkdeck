@@ -1,10 +1,10 @@
-# DGX Manager Roadmap
+# SparkDeck Roadmap
 
 *Last updated: 2026-07-16*
 
 > A full-stack system for managing DGX Spark GPU clusters — node provisioning, model deployment, inference, fine-tuning, and beyond.
 
-DGX Manager aims to be the simplest way to operate a personal or team GPU cluster. Add nodes over SSH, deploy models with one click, serve inference across machines, and fine-tune models on your own hardware. Built for self-hosted use with a clean web UI and zero cloud dependencies.
+SparkDeck aims to be the simplest way to operate a personal or team GPU cluster. Add nodes over SSH, deploy models with one click, serve inference across machines, and fine-tune models on your own hardware. Built for self-hosted use with a clean web UI and zero cloud dependencies.
 
 ---
 
@@ -291,7 +291,7 @@ SSH remains the coordination mechanism for multi-node training (torchrun) and vL
 - [ ] **30-min moving-average curve layered on the live TPS graph.** Overlay a 30-minute rolling-average tokens/sec curve on the raw per-tick throughput graph. Raw aggregate TPS is spiky under batched serving — requests complete in waves (the concurrent `c16-64k` eval recipe showed ~16 finishing together, 2026-07-12), so the instantaneous number is hard to read. A 30-min moving average shows the *sustained* throughput and makes recipe / batch-size comparisons legible. *(requested 2026-07-12)*
 - [ ] Upload fine-tuned models to HuggingFace (requires HF_TOKEN)
 - [ ] Multimodal fine-tuning: Gemma 4 as a visual judge (image+text training)
-- [ ] **External-facing write-up (blog / LinkedIn post)** — distinct from `docs/gemma4-fine-tuning-on-dgx-spark.md` (the deep technical reference). Audience-focused "so what" framing: what DGX Manager says about the author's skills to a hiring manager / CTO / practitioner network. Pending audience + platform decisions.
+- [ ] **External-facing write-up (blog / LinkedIn post)** — distinct from `docs/gemma4-fine-tuning-on-dgx-spark.md` (the deep technical reference). Audience-focused "so what" framing: what SparkDeck says about the author's skills to a hiring manager / CTO / practitioner network. Pending audience + platform decisions.
   - **Raw material is now captured** in `docs/glm-5.2-256k-to-320k.md` — the 2026-07-09/10 incident-to-320K journey, with every number measured: the reboot-armed `min_free_kbytes` landmine, the reserve that prevented the capture it was meant to protect, `"unknown" ≠ "absent"` tearing down four healthy ranks, DCP4 as a red herring, and the one-line `max-num-batched-tokens` fix found by reading a traceback instead of rebuilding an image. Section 6 ("What generalises") is the spine of the post.
 
 ## Phase 6: User Auth & Multi-Tenancy
@@ -305,7 +305,7 @@ SSH remains the coordination mechanism for multi-node training (torchrun) and vL
 
 ## Phase 7: Multi-Cluster Support
 
-**Goal:** Manage multiple separate GPU clusters from a single DGX Manager instance.
+**Goal:** Manage multiple separate GPU clusters from a single SparkDeck instance.
 
 - Cluster-as-a-resource abstraction
 - Per-cluster node pools, deployment targets, and metrics

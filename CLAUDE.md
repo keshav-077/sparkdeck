@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-DGX Manager is a full-stack system for managing a DGX Spark cluster. It handles node provisioning via SSH, real-time GPU metrics collection, model deployment (via [sparkrun](https://github.com/spark-arena/sparkrun) — the head-node agent runs `sparkrun run`), inference load balancing, and fine-tuning job orchestration.
+SparkDeck is a full-stack system for managing a DGX Spark cluster. It handles node provisioning via SSH, real-time GPU metrics collection, model deployment (via [sparkrun](https://github.com/spark-arena/sparkrun) — the head-node agent runs `sparkrun run`), inference load balancing, and fine-tuning job orchestration.
 
 ## Architecture
 

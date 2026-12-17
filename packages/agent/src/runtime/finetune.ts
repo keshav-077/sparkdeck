@@ -1,5 +1,5 @@
 /**
- * Fine-tune job runner for DGX Manager agent.
+ * Fine-tune job runner for SparkDeck agent.
  * Launches training in a Docker container using recipe scripts.
  */
 

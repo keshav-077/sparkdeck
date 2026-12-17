@@ -10,7 +10,7 @@ describe("OpenAPI", () => {
     const res = await request(app()).get("/api/openapi.json");
     expect(res.status).toBe(200);
     expect(res.body.openapi).toMatch(/^3\./);
-    expect(res.body.info.title).toMatch(/DGX Manager/i);
+    expect(res.body.info.title).toBe("SparkDeck API");
     expect(res.body.info.description.length).toBeGreaterThan(200);
     const tagNames = (res.body.tags ?? []).map((t: any) => t.name);
     expect(tagNames).toEqual(expect.arrayContaining(["Deployments", "Nodes", "Recipes"]));
@@ -31,6 +31,7 @@ describe("OpenAPI", () => {
     const res = await request(app()).get("/api/docs/");
     expect(res.status).toBe(200);
     expect(res.text).toMatch(/swagger-ui/i);
+    expect(res.text).toContain("<title>SparkDeck API</title>");
   });
   it("documents key operations with comprehensive descriptions + tags", async () => {
     const res = await request(app()).get("/api/openapi.json");

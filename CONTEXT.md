@@ -1,6 +1,6 @@
 # Context
 
-The domain glossary for DGX Manager. Terms only — no implementation detail, no
+The domain glossary for SparkDeck. Terms only — no implementation detail, no
 plans. If a term here disagrees with the code, one of them is wrong; say so.
 
 ## Inference reachability

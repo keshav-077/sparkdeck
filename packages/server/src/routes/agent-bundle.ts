@@ -115,7 +115,7 @@ agentBundleRouter.get("/bundle", (req, res) => {
  *     description: >
  *       Returns a bash script that, when run with `sudo bash -s -- --token TOKEN`,
  *       installs all prerequisites (Docker, nvidia-container-toolkit, Node.js 22,
- *       Ollama, uv/uvx) and the DGX Manager agent on a fresh DGX node. The script
+ *       Ollama, uv/uvx) and the SparkDeck agent on a fresh DGX node. The script
  *       auto-detects the node architecture (x86_64/aarch64), downloads the matching
  *       agent bundle from GET /api/agent/bundle, installs it under `/opt/dgx-agent`,
  *       and creates a systemd service that connects back to the manager. The server
@@ -140,11 +140,11 @@ agentBundleRouter.get("/install.sh", (req, res) => {
 /** Exported for tests: the sudoers whitelist below is a security contract. */
 export function generateInstallScript(serverUrl: string): string {
   return `#!/usr/bin/env bash
-# DGX Manager Agent — Bootstrap Install Script
+# SparkDeck Agent — Bootstrap Install Script
 # Usage: curl -sL ${serverUrl}/api/agent/install.sh | sudo bash -s -- --token TOKEN
 #
 # Prerequisites: NVIDIA GPU drivers must be installed (nvidia-smi must work).
-# This script installs: Docker, nvidia-container-toolkit, Node.js 22.x, and the DGX Manager agent.
+# This script installs: Docker, nvidia-container-toolkit, Node.js 22.x, and the SparkDeck agent.
 set -euo pipefail
 
 SERVER_URL="${serverUrl}"
@@ -372,7 +372,7 @@ SERVER_PORT=\$(echo "\$SERVER_URL" | sed -E 's|https?://[^:]+:([0-9]+).*|\\1|')
 
 cat > /etc/systemd/system/dgx-agent.service <<SVCEOF
 [Unit]
-Description=DGX Manager Agent
+Description=SparkDeck Agent
 After=network.target
 
 [Service]

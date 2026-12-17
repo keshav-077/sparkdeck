@@ -1,6 +1,6 @@
 # Self-Hosting Guide
 
-How to run DGX Manager on your own GPU cluster: stand up the manager with Docker
+How to run SparkDeck on your own GPU cluster: stand up the manager with Docker
 Compose, then onboard nodes over SSH or with a join token.
 
 > New here? Start with the [README](../README.md) for what the system does.
@@ -26,7 +26,7 @@ Compose, then onboard nodes over SSH or with a join token.
 
 ## 2. Running the manager (Docker Compose — canonical)
 
-Docker Compose is the supported way to run DGX Manager. Set `MANAGER_ADVERTISE_HOST`
+Docker Compose is the supported way to run SparkDeck. Set `MANAGER_ADVERTISE_HOST`
 to the IP address that your nodes will use to reach the manager.
 
 ```bash

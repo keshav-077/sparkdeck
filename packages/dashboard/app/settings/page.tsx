@@ -155,7 +155,7 @@ export default function SettingsPage() {
       <section className="bg-gray-900 rounded-lg p-6 border border-gray-800">
         <h2 className="text-lg font-semibold mb-4">Quick Install</h2>
         <p className="text-sm text-gray-400 mb-3">
-          Run this on a new machine to install the DGX Manager agent. Replace <code className="text-green-400">TOKEN</code> with a join token.
+          Run this on a new machine to install the SparkDeck agent. Replace <code className="text-green-400">TOKEN</code> with a join token.
         </p>
         <div className="bg-gray-950 rounded p-3 font-mono text-xs break-all">
           curl -sL http://{serverHost}/api/agent/install.sh | sudo bash -s -- --token TOKEN

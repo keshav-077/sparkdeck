@@ -125,7 +125,7 @@ async function main() {
   });
 
   server.listen(PORT, process.env.MANAGER_HOST || undefined, () => {
-    console.log(`DGX Manager server listening on port ${PORT}`);
+    console.log(`SparkDeck server listening on port ${PORT}`);
     console.log(`Agent WebSocket:     ws://localhost:${PORT}/ws/agent`);
     console.log(`Dashboard WebSocket: ws://localhost:${PORT}/ws/dashboard`);
   });

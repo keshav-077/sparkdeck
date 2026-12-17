@@ -1,0 +1,52 @@
+services:
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile.server
+    # host networking so Wake-on-LAN magic packets reach the physical LAN.
+    # On a Docker bridge network, the L2/limited broadcast never leaves the
+    # bridge, so /wake silently fails. Host mode shares the host's eth0 so the
+    # server binds directly on host:4000 (the `ports:` mapping is redundant/ignored).
+    network_mode: host
+    environment:
+      - DATABASE_URL=file:/app/data/dev.db
+      - PORT=4000
+      - MANAGER_HOST=0.0.0.0
+      - MANAGER_ADVERTISE_HOST=${MANAGER_ADVERTISE_HOST:-localhost}
+      - SSH_USER=${SSH_USER:-ubuntu}
+      - HF_TOKEN=${HF_TOKEN:-}
+      - SHARED_STORAGE_PATH=${SHARED_STORAGE_PATH:-/mnt/tank}
+      - LLAMA_BENCHY_VERSION=${LLAMA_BENCHY_VERSION:-0.3.7}
+      # Pin lm-eval: task ids and metric filter names drift across releases, and the
+      # accuracy presets hardcode both. 0.4.12 is what the first validated run used.
+      - LM_EVAL_VERSION=${LM_EVAL_VERSION:-0.4.12}
+    volumes:
+      - dgx-data:/app/data
+      - ${HOME}/.ssh:/root/.ssh:ro
+      - ${SHARED_STORAGE_PATH:-/mnt/tank}:${SHARED_STORAGE_PATH:-/mnt/tank}
+      # Live recipe catalog: recipes/dgxrun/*.yaml are read at runtime, so
+      # editing/adding a recipe no longer needs a server rebuild.
+      - ./recipes:/app/recipes:ro
+      # Live agent bundles + version: a bundle rebuilt on the Pi (legacy builder,
+      # since the Pi has no buildx) is served without re-baking the server image.
+      # Mount package.json too so /api/agent/version and the served tarball stay
+      # in lockstep — always rebuild the bundle after bumping the agent version.
+      - ./packages/server/agent-bundles:/app/packages/server/agent-bundles:ro
+      - ./packages/agent/package.json:/app/packages/agent/package.json:ro
+    restart: unless-stopped
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.dashboard
+      args:
+        NEXT_PUBLIC_API_URL: http://${MANAGER_ADVERTISE_HOST:-localhost}:4000
+        NEXT_PUBLIC_WS_URL: ws://${MANAGER_ADVERTISE_HOST:-localhost}:4000/ws/dashboard
+    ports:
+      - "3000:3000"
+    depends_on:
+      - server
+    restart: unless-stopped
+
+volumes:
+  dgx-data:

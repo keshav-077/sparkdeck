@@ -1,0 +1,12 @@
+node_modules
+.next
+**/dist
+.git
+.env
+.env.local
+.venv
+*.db
+*.db-journal
+**/generated/prisma
+dev.db
+packages/server/dev.db

@@ -1,0 +1,50 @@
+# dependencies
+node_modules
+
+# testing
+/coverage
+
+# next.js
+.next/
+/out/
+
+# production
+/build
+**/dist/
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files
+.env*.local
+.env
+.venv/
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# prisma / sqlite runtime DBs (e.g. ./dev.db, packages/server/dev.db)
+*.db
+*.db-journal
+**/generated/prisma
+
+# agent bundles (built by scripts/build-agent-bundles.sh)
+packages/server/agent-bundles/
+packages/server/agent-bundle.tar.gz
+
+# per-machine Claude Code state (settings.local.json, agent-room identity, etc.)
+.claude/settings.local.json
+.claude/agent-room/
+.claude/scheduled_tasks.lock
+.claude/retros/
